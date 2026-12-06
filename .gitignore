@@ -6,3 +6,4 @@ dist/
 static/
 vite.config.js
 yoga-stories-head.js
+output-es/
