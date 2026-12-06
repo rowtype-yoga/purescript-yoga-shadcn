@@ -16,4 +16,4 @@ vimTableBody props rows = vimListWith props \attributes ->
 -- | Its `menu` appears under `SPC m` while the row has focus.
 vimTableRow :: { id :: ItemId, menu :: Menu } -> Array JSX -> JSX
 vimTableRow props cells = vimItemWith props \attributes ->
-  tableRow { ref: attributes.ref, tabIndex: attributes.tabIndex, "data-vim-item": attributes."data-vim-item", className: "outline-none" } cells
+  tableRow { ref: attributes.ref, tabIndex: attributes.tabIndex, "data-vim-item": attributes."data-vim-item", hidden: attributes.hidden, className: "outline-none" } cells

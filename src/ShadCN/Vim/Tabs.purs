@@ -17,4 +17,4 @@ vimTabsList props triggers = vimRowWith props \attributes ->
 -- | Focusing a trigger opens its tab, so moving onto it is enough.
 vimTabsTrigger :: { id :: ItemId, value :: String } -> String -> JSX
 vimTabsTrigger { id, value } label = vimItemWith { id, menu: mempty } \attributes ->
-  tabsTrigger value { ref: attributes.ref, tabIndex: attributes.tabIndex, "data-vim-item": attributes."data-vim-item", className: "outline-none" } label
+  tabsTrigger value { ref: attributes.ref, tabIndex: attributes.tabIndex, "data-vim-item": attributes."data-vim-item", hidden: attributes.hidden, className: "outline-none" } label
