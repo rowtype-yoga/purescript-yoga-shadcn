@@ -126,7 +126,7 @@ carouselPreviousImpl = unsafeCoerce carouselPreviousImpl_
   carouselPreviousImpl_ :: React.ReactComponent { children :: React.ReactChildren JSX }
   carouselPreviousImpl_ = unsafePerformEffect $ React.reactComponentWithChildren "CarouselPrevious" \props -> React.do
     ctx <- React.useContext carouselContext
-    pure $ button { disabled: not ctx.canPrev, onClick: ctx.prev } (React.reactChildrenToArray props.children)
+    pure $ button { disabled: not ctx.canPrev, onClick: \_ -> ctx.prev } (React.reactChildrenToArray props.children)
 
 carouselNext :: forall r kids. IsJSX kids => { | r } -> kids -> JSX
 carouselNext props = createElement carouselNextImpl
@@ -138,4 +138,4 @@ carouselNextImpl = unsafeCoerce carouselNextImpl_
   carouselNextImpl_ :: React.ReactComponent { children :: React.ReactChildren JSX }
   carouselNextImpl_ = unsafePerformEffect $ React.reactComponentWithChildren "CarouselNext" \props -> React.do
     ctx <- React.useContext carouselContext
-    pure $ button { disabled: not ctx.canNext, onClick: ctx.next } (React.reactChildrenToArray props.children)
+    pure $ button { disabled: not ctx.canNext, onClick: \_ -> ctx.next } (React.reactChildrenToArray props.children)

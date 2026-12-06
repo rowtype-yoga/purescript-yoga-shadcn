@@ -40,7 +40,7 @@ sidebarTrigger kids = sidebarTriggerComponent { children: kids }
 sidebarTriggerComponent :: { children :: Array JSX } -> JSX
 sidebarTriggerComponent = component "SidebarTrigger" \props -> React.do
   ctx <- React.useContext sidebarContext
-  pure $ button { className: "inline-flex items-center justify-center rounded-md text-sm font-medium h-7 w-7", onClick: ctx.toggle } props.children
+  pure $ button { className: "inline-flex items-center justify-center rounded-md text-sm font-medium h-7 w-7", onClick: \_ -> ctx.toggle } props.children
 
 sidebarHeader :: forall r kids. IsJSX kids => { | r } -> kids -> JSX
 sidebarHeader props = createElement (el "div") (mergeProps { className: "flex flex-col gap-2 p-2" } props)
