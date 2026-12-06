@@ -97,6 +97,7 @@ foreign import popoverRoot :: forall r. ReactComponent { | r }
 foreign import popoverTrigger :: forall r. ReactComponent { | r }
 foreign import popoverPortal :: forall r. ReactComponent { | r }
 foreign import popoverContent :: forall r. ReactComponent { | r }
+foreign import popoverAnchor :: forall r. ReactComponent { | r }
 
 -- Progress
 foreign import progressRoot :: forall r. ReactComponent { | r }

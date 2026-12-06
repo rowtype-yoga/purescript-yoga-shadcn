@@ -13,7 +13,6 @@ import Effect (Effect)
 import Effect.Uncurried (EffectFn1, EffectFn2, runEffectFn1, runEffectFn2)
 import Effect.Unsafe (unsafePerformEffect)
 import React.Basic (JSX, ReactContext, Ref, createContext, provider)
-import React.Basic.Events (handler_)
 import React.Basic.Hooks (Hook, unsafeHook)
 import React.Basic.Hooks as React
 import ShadCN.Internal (el, mergeProps)
@@ -127,7 +126,7 @@ carouselPreviousImpl = unsafeCoerce carouselPreviousImpl_
   carouselPreviousImpl_ :: React.ReactComponent { children :: React.ReactChildren JSX }
   carouselPreviousImpl_ = unsafePerformEffect $ React.reactComponentWithChildren "CarouselPrevious" \props -> React.do
     ctx <- React.useContext carouselContext
-    pure $ button { disabled: not ctx.canPrev, onClick: handler_ ctx.prev } (React.reactChildrenToArray props.children)
+    pure $ button { disabled: not ctx.canPrev, onClick: ctx.prev } (React.reactChildrenToArray props.children)
 
 carouselNext :: forall r kids. IsJSX kids => { | r } -> kids -> JSX
 carouselNext props = createElement carouselNextImpl
@@ -139,4 +138,4 @@ carouselNextImpl = unsafeCoerce carouselNextImpl_
   carouselNextImpl_ :: React.ReactComponent { children :: React.ReactChildren JSX }
   carouselNextImpl_ = unsafePerformEffect $ React.reactComponentWithChildren "CarouselNext" \props -> React.do
     ctx <- React.useContext carouselContext
-    pure $ button { disabled: not ctx.canNext, onClick: handler_ ctx.next } (React.reactChildrenToArray props.children)
+    pure $ button { disabled: not ctx.canNext, onClick: ctx.next } (React.reactChildrenToArray props.children)

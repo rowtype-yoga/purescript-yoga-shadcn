@@ -120,6 +120,7 @@ export const popoverRoot = Popover.Root;
 export const popoverTrigger = Popover.Trigger;
 export const popoverPortal = Popover.Portal;
 export const popoverContent = Popover.Content;
+export const popoverAnchor = Popover.Anchor;
 
 // Progress
 export const progressRoot = Progress.Root;
