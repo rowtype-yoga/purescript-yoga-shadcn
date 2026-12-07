@@ -1,5 +1,5 @@
 -- | Form controls you drive with vim. Put them in a `vimList` and the form is a list: `j` and `k` go from field to field.
--- | `i` types into a text field and `Esc` leaves it, `Enter` toggles a checkbox or a switch and opens a select, where `j`, `k` and `Enter` pick.
+-- | `i` or `Enter` go into a text field and `Esc` leaves it, `Enter` toggles a checkbox or a switch and opens a select, where `j`, `k` and `Enter` pick.
 module ShadCN.Vim.Form
   ( vimInput
   , vimSelect
@@ -17,16 +17,18 @@ import ShadCN.Input (inputCls)
 import ShadCN.Select (select, selectContent, selectItem, selectTrigger, selectValue)
 import ShadCN.Switch (switch)
 import Yoga.React.DOM (ReactRef)
-import Yoga.React.DOM.HTML (div, input)
-import Yoga.Vim.React (ItemAttributes, ItemId, vimItemWith)
+import Yoga.React.DOM.HTML (div)
+import Yoga.Vim.React (ItemAttributes, ItemId, vimItemWith, vimTextField)
 
 type Option = { value :: String, label :: String }
 
--- | A text field: the item is the row, the input sits inside it.
+-- | A text field with vim inside, drawn like shadcn's input. `i` or `Enter` go in, `A` or `ciw` go in and edit, `Esc` or `Enter` come back out.
 vimInput :: { id :: ItemId, value :: String, placeholder :: String, onChange :: String -> Effect Unit } -> JSX
 vimInput props = vimItemWith { id: props.id, menu: mempty } \attributes ->
   div (itemOnly attributes)
-    [ input { className: inputCls, value: props.value, placeholder: props.placeholder, onChange: props.onChange } ]
+    [ div { className: inputCls <> " vim-input" }
+        [ vimTextField { value: props.value, onChange: props.onChange, onBlur: mempty, multiline: false, autoFocus: false, placeholder: props.placeholder } ]
+    ]
 
 -- | `Enter` opens it, `j` and `k` move through the options, `Enter` picks, `Esc` closes.
 vimSelect :: { id :: ItemId, value :: String, options :: Array Option, onChange :: String -> Effect Unit } -> JSX
