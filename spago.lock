@@ -18,6 +18,9 @@
               "integers": ">=6.0.2 <7.0.0"
             },
             {
+              "js-timers": ">=6.1.1 <7.0.0"
+            },
+            {
               "maybe": ">=6.0.1 <7.0.0"
             },
             {
@@ -37,6 +40,9 @@
             },
             {
               "react-basic-hooks": ">=8.2.0 <9.0.0"
+            },
+            {
+              "strings": ">=6.1.0 <7.0.0"
             },
             {
               "tuples": ">=7.0.1 <8.0.0"
@@ -75,6 +81,8 @@
             "node-process",
             "ordered-collections",
             "record",
+            "spec",
+            "spec-node",
             "strings",
             "web-events",
             "web-html",
@@ -133,6 +141,58 @@
         "transformers"
       ]
     },
+    "ansi": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-tOUaXJFzPSfBVAqLI8hc+Tz2M1rg16cXqyHaK/3SmFg=",
+      "dependencies": [
+        "foldable-traversable",
+        "lists",
+        "prelude"
+      ]
+    },
+    "argonaut-codecs": {
+      "type": "registry",
+      "version": "9.2.0",
+      "integrity": "sha256-2XlRnC7eN+FTEoh6hDq5T2qHCY2Kab4FoU3RwISetq4=",
+      "dependencies": [
+        "argonaut-core",
+        "arrays",
+        "bifunctors",
+        "const",
+        "either",
+        "foldable-traversable",
+        "foreign-object",
+        "identity",
+        "integers",
+        "lists",
+        "maybe",
+        "nonempty",
+        "ordered-collections",
+        "prelude",
+        "record",
+        "strings",
+        "tuples"
+      ]
+    },
+    "argonaut-core": {
+      "type": "registry",
+      "version": "7.0.1",
+      "integrity": "sha256-/W7YBJIBxb2/xihcbfnFofJvI2aYpKVc8k2q2NG5wPY=",
+      "dependencies": [
+        "arrays",
+        "control",
+        "either",
+        "foreign-object",
+        "functions",
+        "gen",
+        "maybe",
+        "nonempty",
+        "prelude",
+        "strings",
+        "tailrec"
+      ]
+    },
     "arraybuffer-types": {
       "type": "registry",
       "version": "3.0.3",
@@ -158,6 +218,20 @@
         "tuples",
         "unfoldable",
         "unsafe-coerce"
+      ]
+    },
+    "avar": {
+      "type": "registry",
+      "version": "5.0.2",
+      "integrity": "sha256-uIOpg6nu0hgScxS0nlkd2Wf1aTR3jsTDy7GBPzvyT+Q=",
+      "dependencies": [
+        "aff",
+        "effect",
+        "either",
+        "exceptions",
+        "functions",
+        "maybe",
+        "prelude"
       ]
     },
     "bifunctors": {
@@ -405,6 +479,16 @@
       "integrity": "sha256-vEnSgjRGEODbs0go0lplGfbl7gBOb1vistoch0qJiU0=",
       "dependencies": []
     },
+    "fork": {
+      "type": "registry",
+      "version": "6.0.1",
+      "integrity": "sha256-ODW/hBqva1r0giTjwDYoN/mihRGmmUrMiCpJ34DLn+Y=",
+      "dependencies": [
+        "aff",
+        "prelude",
+        "transformers"
+      ]
+    },
     "free": {
       "type": "registry",
       "version": "7.2.0",
@@ -568,6 +652,15 @@
         "transformers"
       ]
     },
+    "js-timers": {
+      "type": "registry",
+      "version": "6.1.1",
+      "integrity": "sha256-qy79Yuy3ZqwLc0v0VpRgAkyaZavGXAzGrvNBkO6/Buo=",
+      "dependencies": [
+        "effect",
+        "prelude"
+      ]
+    },
     "lazy": {
       "type": "registry",
       "version": "6.0.1",
@@ -630,6 +723,23 @@
       "dependencies": [
         "newtype",
         "prelude"
+      ]
+    },
+    "mmorph": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-Cfltaq+tfYjuSoSBN/b8cSQZbvZTqIRs6ebQewbIkGs=",
+      "dependencies": [
+        "bifunctors",
+        "either",
+        "free",
+        "functors",
+        "identity",
+        "maybe",
+        "newtype",
+        "prelude",
+        "transformers",
+        "tuples"
       ]
     },
     "newtype": {
@@ -942,6 +1052,27 @@
       "integrity": "sha256-3dTok9eSKSelG5Ha5k7rorwFAIFbSYHkmDXbGXGP5eM=",
       "dependencies": []
     },
+    "pipes": {
+      "type": "registry",
+      "version": "8.0.0",
+      "integrity": "sha256-dtUNpG8BGVr7pu6mQZyAnUAftUHgNS7f0QH3Kw5UTpQ=",
+      "dependencies": [
+        "aff",
+        "control",
+        "effect",
+        "either",
+        "foldable-traversable",
+        "identity",
+        "lists",
+        "maybe",
+        "mmorph",
+        "newtype",
+        "prelude",
+        "tailrec",
+        "transformers",
+        "tuples"
+      ]
+    },
     "posix-types": {
       "type": "registry",
       "version": "6.0.1",
@@ -1062,6 +1193,72 @@
       "integrity": "sha256-/VIgkB3fRq68tyOyNUHSHa0LepCHkHpaHanppsdLPN8=",
       "dependencies": [
         "unsafe-coerce"
+      ]
+    },
+    "spec": {
+      "type": "registry",
+      "version": "8.1.2",
+      "integrity": "sha256-klPPJ6lBQI1CGOAdLJ+ZoGRt8XZippkTKjn53BrSkL0=",
+      "dependencies": [
+        "aff",
+        "ansi",
+        "arrays",
+        "avar",
+        "bifunctors",
+        "control",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "foldable-traversable",
+        "fork",
+        "identity",
+        "integers",
+        "lists",
+        "maybe",
+        "newtype",
+        "now",
+        "ordered-collections",
+        "parallel",
+        "pipes",
+        "prelude",
+        "refs",
+        "strings",
+        "tailrec",
+        "transformers",
+        "tuples"
+      ]
+    },
+    "spec-node": {
+      "type": "registry",
+      "version": "0.0.3",
+      "integrity": "sha256-8/9+g0obbamV0YtqzmttbWs8HaWF7CEeW+eDtqzuAAo=",
+      "dependencies": [
+        "aff",
+        "argonaut-codecs",
+        "argonaut-core",
+        "arrays",
+        "control",
+        "datetime",
+        "effect",
+        "either",
+        "foldable-traversable",
+        "identity",
+        "integers",
+        "maybe",
+        "newtype",
+        "node-buffer",
+        "node-fs",
+        "node-process",
+        "now",
+        "numbers",
+        "optparse",
+        "ordered-collections",
+        "partial",
+        "prelude",
+        "spec",
+        "strings",
+        "tuples"
       ]
     },
     "st": {

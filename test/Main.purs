@@ -1,8 +1,13 @@
+-- | Stories are browsed with the yoga-stories CLI; this runs the specs.
 module Test.Main where
 
 import Prelude
+
 import Effect (Effect)
-import Effect.Console (log)
+import Test.ShadCN.TerminalSpec as TerminalSpec
+import Test.Spec.Reporter (consoleReporter)
+import Test.Spec.Runner.Node (runSpecAndExitProcess)
 
 main :: Effect Unit
-main = log "Stories available via yoga-stories CLI"
+main = runSpecAndExitProcess [ consoleReporter ] do
+  TerminalSpec.spec
